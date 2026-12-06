@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alexrivera.dev/sitemap.xml
+Disallow: /cms/
+Disallow: /api/
+
+Sitemap: https://shreyanshchoolet.in/sitemap.xml

@@ -78,6 +78,7 @@ for (const p of cfg.projects) {
 
 indexJs = indexJs.replace(/Io=(?:`[^`]*`|"[^"]*")/, () => `Io=${JSON.stringify(cfg.identity.name)}`);
 indexJs = replaceBalanced(indexJs, "Lo=[", JSON.stringify(listing));
+indexJs = replaceBalanced(indexJs, "IP=[", JSON.stringify(cfg.about.projectIndex || []));
 indexJs = replaceBalanced(indexJs, "mf={", JSON.stringify(details));
 
 // Timezone, location, and role title (idempotent replacements using a marker comment or exact known values)
@@ -105,6 +106,9 @@ const aboutObj = {
   scope: cfg.about.scope,
   budget: [],
   blocks: cfg.about.blocks,
+  skills: cfg.about.skills || [],
+  experience: cfg.about.experience || [],
+  projects: cfg.about.projects || [],
 };
 
 aboutJs = replaceBalanced(aboutJs, "var h={", JSON.stringify(aboutObj));
